@@ -1,0 +1,7 @@
+{
+  "db_file": "/tmp/test.db",
+  "mail_config": {
+    "mail_program": "",
+    "mail_from": ""
+  }
+}

@@ -1,0 +1,12 @@
+extends layout
+
+block scripts
+  script(src="/javascripts/return.js") 
+
+block content
+  main
+    div.simple-content
+      h1= message
+        div
+          h2 Fehlernummer: #{error.status}
+          pre #{error.stack}

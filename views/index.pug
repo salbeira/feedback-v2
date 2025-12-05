@@ -1,0 +1,12 @@
+extends layout
+
+block content
+  header
+    h1 Decker Feedback
+  main
+    div.area.login
+      form(action="/login", method="post")
+        h2 Login
+        input#username(type="text", name="username", placeholder="Username")
+        input#password(type="password", name="password", placeholder="Password")
+        button#submit(type="submit") Login

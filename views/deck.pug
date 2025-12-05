@@ -1,0 +1,32 @@
+extends layout
+
+block scripts
+  script(src="/javascripts/operations.js") 
+
+block content
+  header
+    h1 Decker Feedback
+  main
+    div.area.decks
+      h2 Kommentare zu #{deckID}
+      ul
+        each slide in slides
+          li
+            div.slide
+              h4 Folie #{slide.slideTitle}
+              ul
+                each comment in slide.comments
+                  li
+                    if comment.isComment
+                      div.comment
+                        div.commentText !{comment.html}
+                        div.commentActions
+                          button(type="button" onclick=`deleteComment(${comment.id})` class="fas fa-trash" title="Frage löschen")
+                          button(type="button" onclick=`editComment(event, ${comment.id})` class="fas fa-edit" title="Frage bearbeiten")
+                          button(type="button" onclick=`answerComment(event, ${comment.id})` class="fas fa-reply" title="Frage beantworten")
+                    else
+                      div.answer
+                        div.answerText !{comment.html}
+                        div.answerActions
+                          button(type="button" onclick=`deleteAnswer(${comment.id})` class="fas fa-trash" title="Antwort löschen")
+            

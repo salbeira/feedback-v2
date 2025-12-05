@@ -1,0 +1,15 @@
+extends layout
+
+block content
+  header
+    h1 Decker Feedback
+  main
+    div.area.login
+      form(action="/register", method="post")
+        h2 Registrieren
+        input#username(readonly onfocus="this.blur()" tabindex=-1 type="text", name="username", placeholder="Nutzername", value=username)
+        input#email(readonly onfocus="this.blur()" tabindex=-1 type="email", name="email", placeholder="E-Mail" value=email)
+        input#token(readonly type="hidden", name="token" value=token)
+        input#password(type="password", name="a-password" placeholder="Passwort")
+        input#password(type="password", name="b-password" placeholder="Passwort wiederholen")
+        button#submit(type="submit") Registrieren

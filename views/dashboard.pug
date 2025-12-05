@@ -1,0 +1,51 @@
+extends layout
+
+block content
+  header
+    h1 Decker Feedback
+  main
+    if view.admin
+      div.area.admin
+        h2 Nutzerverwaltung
+        form.create-user-form(action="./users" method="POST")
+          h3 Neuen Nutzer anlegen
+          input(type="text" name="new-username" placeholder="Nutzername")
+          input(type="text" name="new-email" placeholder="E-Mail")
+          button#create(type="submit") Anlegen
+        div
+          h3 Ausstehende Nutzer
+          table
+            thead
+              tr
+                th Nutzer
+                th E-Mail
+                th Token
+            tbody
+              each user in pending
+                tr
+                  td=user.username
+                  td=user.email
+                  td=user.token
+        div
+          h3 Existierende Nutzer
+          table
+            thead
+              tr
+                th Nutzer
+                th E-Mail
+            tbody
+              each user in users
+                tr
+                  td=user.username
+                  td=user.email
+    if view.decks
+      div.area.decks
+        h2 Präsentationen mit Kommentaren
+        if decks.length === 0
+          section
+            span Zu Ihren Präsentationen gibt es noch keine Kommentare.
+        else
+          each deck in decks
+            section
+              a(href=`/comments/${deck.deckTitle}`) #{deck.deckTitle}
+            
